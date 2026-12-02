@@ -86,12 +86,14 @@
     <string name="rules_2">Beide Striche werden gleichzeitig gemalt, Punkt für Punkt. Trifft ein Strich auf Tusche, endet er davor.</string>
     <string name="rules_3">Erreichen beide Striche im selben Schritt denselben Punkt, entsteht dort ein Klecks. Der Punkt gehört niemandem, und beide Striche enden.</string>
     <string name="rules_4">Eine Fläche gehört dir, wenn außer deiner Tusche nur Papierrand, Steine oder Kleckse an sie grenzen.</string>
+    <string name="rules_capture">Was du ganz umschließt, gehört dir, auch die fremde Tusche darin. Nur was der andere selbst schon umschlossen hat, bleibt seins. Eine Fläche, die bis an den Papierrand reicht, zählt dafür nicht.</string>
     <string name="rules_5">Jeder Punkt, der von deiner Tusche bedeckt ist oder in einer deiner Flächen liegt, zählt einfach, mit Jadering vierfach.</string>
     <string name="rules_6">Die Partie endet, sobald alle Flächen vergeben sind. Wer mehr Punkte hat, gewinnt.</string>
     <string name="rules_h1">Planung</string>
     <string name="rules_h2">Ausführung</string>
     <string name="rules_h3">Kleckse</string>
     <string name="rules_h4">Flächen</string>
+    <string name="rules_h_capture">Umschließen</string>
     <string name="rules_h5">Wertung</string>
     <string name="board">Spielfeld, Stand %1$d zu %2$d</string>
 </resources>

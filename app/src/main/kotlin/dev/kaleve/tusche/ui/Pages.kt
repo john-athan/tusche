@@ -108,17 +108,19 @@ fun SetupScreen(mode: Mode, replaces: Boolean, back: () -> Unit, begin: (Format,
 
 /** A painted example for the rules: a small sheet, strokes given by points, and what came of them. */
 @Composable
-private fun Example(a: List<IntArray>, b: List<IntArray>, blots: List<Int> = emptyList(), stones: List<Int> = emptyList(), jade: List<Int> = emptyList(), stopped: Set<Int> = emptySet(), plan: Set<Int> = emptySet(), joined: Set<Int> = emptySet(), wash: Boolean = false) {
+private fun Example(a: List<IntArray>, b: List<IntArray>, blots: List<Int> = emptyList(), stones: List<Int> = emptyList(), jade: List<Int> = emptyList(), stopped: Set<Int> = emptySet(), plan: Set<Int> = emptySet(), joined: Set<Int> = emptySet(), wash: Boolean = false, capture: Boolean = false) {
     val pal = LocalPal.current
     Box(Modifier.fillMaxWidth().aspectRatio(1.62f).drawWithCache {
         val lat = Lattice(7, 5); val fr = Frame(lat, size.width, size.height)
         val bmp = Bitmap.createBitmap(size.width.toInt(), size.height.toInt(), Bitmap.Config.ARGB_8888); val c = Canvas(bmp); val p = Paint(Paint.ANTI_ALIAS_FLAG)
         val own = ByteArray(lat.size); a.flatMap { it.toList() }.forEach { own[it] = INK_A }; b.flatMap { it.toList() }.forEach { own[it] = INK_B }; blots.forEach { own[it] = BLOT }; stones.forEach { own[it] = STONE }
+        val sheet = Sheet(lat, own, ByteArray(lat.size) { 1 }); if (capture) sheet.settle()
         Paper.sheet(c, fr.rect, fr.unit, pal, a.size * 7L + b.size)
         p.color = pal.dot; for (i in 0 until lat.size) if (own[i] != STONE) c.drawCircle(fr.x(i), fr.y(i), fr.unit * .042f, p)
-        if (wash) { val w = Wash.bitmap(lat, Sheet(lat, own, ByteArray(lat.size) { 1 }).areas(), own, { 1f }, pal, 22, Frame.MARGIN); c.drawBitmap(w, null, fr.rect, Paint(Paint.FILTER_BITMAP_FLAG)) }
+        if (wash) { val w = Wash.bitmap(lat, sheet.areas(), own, { 1f }, pal, 22, Frame.MARGIN); c.drawBitmap(w, null, fr.rect, Paint(Paint.FILTER_BITMAP_FLAG)) }
         stones.forEach { Marks.stone(c, fr.x(it), fr.y(it), fr.unit, pal, it.toLong()) }
-        (a.map { it to INK_A } + b.map { it to INK_B }).forEachIndexed { k, (pts, side) ->
+        (a.map { it to INK_A } + b.map { it to INK_B }).forEachIndexed { k, (pts, was) ->
+            val side = own[pts.last()].let { if (it == INK_A || it == INK_B) it else was } // a captured stroke has changed hands
             if (k !in joined) Marks.drop(c, fr.x(pts[0]), fr.y(pts[0]), fr.unit, pal.ink(side), k.toLong())
             if (pts.size > 1) {
                 if (k in plan) planned(c, pts, fr, side, pal, k.toLong()) else Brush(pts.map(fr::at), fr.unit, 11L + k, k in stopped).draw(c, pal.ink(side))
@@ -137,6 +139,7 @@ fun RulesScreen(back: () -> Unit, backText: String? = null) = Page(stringResourc
     step(R.string.rules_h2, R.string.rules_2) { Example(listOf(intArrayOf(14, 15, 16, 17, 18)), listOf(intArrayOf(33, 26, 25)), stopped = setOf(1)) }
     step(R.string.rules_h3, R.string.rules_3) { Example(listOf(intArrayOf(14, 15, 16)), listOf(intArrayOf(20, 19, 18)), blots = listOf(17), stopped = setOf(0, 1)) }
     step(R.string.rules_h4, R.string.rules_4) { Example(listOf(intArrayOf(31, 24), intArrayOf(2, 9)), listOf(intArrayOf(34, 26, 19, 12, 5)), stones = listOf(17), wash = true) }
+    step(R.string.rules_h_capture, R.string.rules_capture) { Example(listOf(intArrayOf(9, 10, 11, 19, 25), intArrayOf(25, 32, 31, 23, 16)), listOf(intArrayOf(17, 18)), joined = setOf(1), wash = true, capture = true) }
     step(R.string.rules_h5, R.string.rules_5) { Example(listOf(intArrayOf(29, 22, 16, 9, 2)), listOf(intArrayOf(20, 19, 18)), jade = listOf(8, 16), wash = true) }
     T(stringResource(R.string.rules_6), 18.sp)
     if (backText != null) { Spacer(Modifier.height(20.dp)); Slab(backText, Modifier.fillMaxWidth(), onClick = back) }

@@ -35,6 +35,66 @@ class CoreTest {
         val a = s.areas(); assertEquals(INK_A, a[0]); assertEquals(FREE, a[15])
         val sc = s.score(a); assertEquals(15, sc.a); assertEquals(1, sc.b); assertEquals(9, sc.open) }
 
+    // enclosures: a side that closes off an area owns it, ink of the other side included, unless that side closed it first
+    private val none = IntArray(0)
+    private fun wide() = blank(11, 11)
+    private fun centre(s: Sheet) = 5 * s.lat.w + 5
+    /** The points within [r] steps of [c]: 1 + 3r(r+1) of them. */
+    private fun disk(s: Sheet, c: Int, r: Int): Set<Int> { var d = setOf(c)
+        repeat(r) { d = d + d.flatMap { s.lat.near[it].toList() } }; return d }
+    private fun ring(s: Sheet, c: Int, r: Int) = disk(s, c, r) - disk(s, c, r - 1)
+    private fun fill(s: Sheet, pts: Collection<Int>, v: Byte) { for (i in pts) s.own[i] = v }
+
+    @Test fun aRingAroundInkOfTheOtherSideTakesItAndTheFreeGroundBetween() { val s = wide(); val c = centre(s)
+        val inner = intArrayOf(c - 1, c, c + 1); val around = inner.flatMap { s.lat.near[it].toList() }.toSet() - inner.toSet()
+        fill(s, around, INK_A); s.own[c - 1] = INK_B; s.own[c + 1] = INK_B; s.own[0] = INK_B
+        s.play(none, none)
+        assertEquals(INK_A, s.own[c - 1]); assertEquals(INK_A, s.own[c + 1]); assertEquals(FREE, s.own[c])
+        assertEquals(INK_A, s.areas()[c])
+        val sc = s.score(); assertEquals(around.size + 3, sc.a); assertEquals(1, sc.b); assertEquals(121 - around.size - 4, sc.open) }
+
+    @Test fun aRingOfTheOtherSideInsideStaysItsOwnWithItsInterior() { val s = wide(); val c = centre(s)
+        fill(s, ring(s, c, 3), INK_A); fill(s, ring(s, c, 1), INK_B)
+        s.play(none, none)
+        assertTrue(ring(s, c, 1).all { s.own[it] == INK_B }); assertEquals(INK_B, s.areas()[c])
+        assertTrue(ring(s, c, 2).all { s.areas()[it] == INK_A }) }
+
+    @Test fun inkInsideTheRingOfTheOtherSideStaysItsOwn() { val s = wide(); val c = centre(s)
+        fill(s, ring(s, c, 4), INK_A); fill(s, ring(s, c, 2), INK_B); s.own[c] = INK_B
+        s.play(none, none)
+        assertEquals(INK_B, s.own[c]); assertTrue(ring(s, c, 2).all { s.own[it] == INK_B })
+        assertTrue(ring(s, c, 1).all { s.areas()[it] == INK_B }); assertTrue(ring(s, c, 3).all { s.areas()[it] == INK_A }) }
+
+    @Test fun theInnermostCircleDecides() { val s = wide(); val c = centre(s)
+        fill(s, ring(s, c, 4), INK_A); fill(s, ring(s, c, 2), INK_B); s.own[c] = INK_A
+        s.play(none, none)
+        assertEquals(INK_B, s.own[c]); assertTrue(ring(s, c, 2).all { s.own[it] == INK_B }); assertTrue(ring(s, c, 4).all { s.own[it] == INK_A })
+        assertEquals(INK_B, s.areas()[ring(s, c, 1).first()]); assertEquals(INK_A, s.areas()[ring(s, c, 3).first()]) }
+
+    @Test fun anAreaAtTheEdgeOfThePaperCapturesNothing() { val s = blank()
+        for (x in 0 until 5) s.own[2 * 5 + x] = INK_A
+        s.own[1] = INK_B
+        s.play(none, none)
+        assertEquals(INK_B, s.own[1]); assertTrue(s.won.all { it == FREE }); assertEquals(0, s.areas()[0].toInt()) }
+
+    @Test fun aStoneOrABlotOnTheWallStillClosesTheRing() { for (wall in listOf(STONE, BLOT)) { val s = wide(); val c = centre(s)
+        fill(s, ring(s, c, 1), INK_A); s.own[ring(s, c, 1).first()] = wall; s.own[c] = INK_B
+        s.play(none, none)
+        assertEquals(INK_A, s.own[c]); assertEquals(wall, s.own[ring(s, c, 1).first()]) } }
+
+    @Test fun capturingIsTheSameForBothSidesAndSurvivesACopy() { val s = wide(); val c = centre(s)
+        fill(s, ring(s, c, 1), INK_B); s.own[c] = INK_A
+        val t = s.copy(); t.play(none, none)
+        assertEquals(INK_B, t.own[c]); assertEquals(INK_A, s.own[c])
+        val u = t.copy(); assertArrayEquals(t.won, u.won); assertArrayEquals(t.areas(), u.areas()) }
+
+    // the picture on the rules page: a nine point ring of A around a stroke of B and a free point
+    @Test fun theRulesPageExampleCaptures() { val s = blank(7, 5)
+        for (i in intArrayOf(9, 10, 11, 19, 25, 32, 31, 23, 16)) s.own[i] = INK_A
+        s.own[17] = INK_B; s.own[18] = INK_B
+        s.play(none, none)
+        assertEquals(INK_A, s.own[17]); assertEquals(INK_A, s.own[18]); assertEquals(INK_A, s.areas()[24]) }
+
     @Test fun gamesSurviveSaving() { val g = botGame(Level.APPRENTICE, Level.APPRENTICE, Format.CARD, 7)
         val k = Game.decode(g.encode())!!
         assertArrayEquals(g.sheet.own, k.sheet.own); assertEquals(g.score.a, k.score.a); assertEquals(g.rounds.size, k.rounds.size)

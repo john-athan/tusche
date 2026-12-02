@@ -9,6 +9,8 @@ const val INK_B: Byte = 2
 const val BLOT: Byte = 3
 const val STONE: Byte = 4
 
+private const val TIE: Byte = 9
+
 const val STROKE = 4        // points per stroke
 const val JADE_VALUE = 4
 
@@ -49,7 +51,9 @@ class Score(val a: Int, val b: Int, val open: Int)
 
 class Sheet private constructor(val lat: Lattice, val own: ByteArray, val value: ByteArray, var round: Int) {
     constructor(lat: Lattice, own: ByteArray, value: ByteArray) : this(lat, own, value, 0)
-    fun copy() = Sheet(lat, own.copyOf(), value, round)
+    /** Free points that an enclosure has won, see [settle]. They stay free, so either side may still draw on them. */
+    val won = ByteArray(lat.size)
+    fun copy() = Sheet(lat, own.copyOf(), value, round).also { won.copyInto(it.won) }
 
     /** Plays both plans at once. A plan is the origin followed by up to [STROKE] points. */
     fun play(a: IntArray, b: IntArray): List<Drawn> {
@@ -64,13 +68,55 @@ class Sheet private constructor(val lat: Lattice, val own: ByteArray, val value:
             if (p >= 0) { own[p] = INK_A; ea = k + 1 }
             if (q >= 0) { own[q] = INK_B; eb = k + 1 }
         }
+        settle()
         return buildList {
             if (a.size > 1) add(Drawn(INK_A, a.copyOf(ea), sa, blot))
             if (b.size > 1) add(Drawn(INK_B, b.copyOf(eb), sb, blot))
         }
     }
 
-    /** Per free point: the side whose ink alone surrounds its area, 0 when both or neither touch it. */
+    /**
+     * What a side encloses is its own, the other side's ink inside included, unless the other side has enclosed it
+     * first. An enclosure of a side is a connected set of free points and the other side's ink that never reaches the
+     * rim of the paper (a point with fewer than six neighbours): the side's own ink is the wall, stones and blots are
+     * walls for everyone. It claims itself and the wall points touching it, and of two claims on one point the smaller
+     * enclosure wins, so the innermost circle decides. Equal claims of both sides cancel. Both sides are read from the
+     * same snapshot: captured ink changes hands for good, captured free points are remembered in [won].
+     *
+     * Free enclosures take part too, although they capture nothing, because a ring of the other side inside an
+     * enclosure has to beat it on its own interior.
+     */
+    internal fun settle() {
+        val n = lat.size; val best = IntArray(n) { Int.MAX_VALUE }; val owner = ByteArray(n)
+        val seen = BooleanArray(n); val q = IntArray(n)
+        for (side in INK_A..INK_B) {
+            val me = side.toByte(); val foe = if (me == INK_A) INK_B else INK_A
+            seen.fill(false)
+            for (i in 0 until n) if (!seen[i] && (own[i] == FREE || own[i] == foe)) {
+                var t = 0; var m = 1; var rim = false
+                q[0] = i; seen[i] = true
+                while (t < m) { val x = q[t++]
+                    if (lat.near[x].size < 6) rim = true
+                    for (v in lat.near[x]) if (!seen[v] && (own[v] == FREE || own[v] == foe)) { seen[v] = true; q[m++] = v } }
+                if (rim) continue
+                for (k in 0 until m) {
+                    claim(q[k], m, me, best, owner)
+                    for (v in lat.near[q[k]]) if (own[v] == me) claim(v, m, me, best, owner)
+                }
+            }
+        }
+        won.fill(FREE)
+        for (i in 0 until n) { val o = owner[i]
+            if (o != INK_A && o != INK_B) continue
+            if (own[i] == FREE) won[i] = o else if (own[i] == INK_A || own[i] == INK_B) own[i] = o }
+    }
+
+    private fun claim(p: Int, weight: Int, side: Byte, best: IntArray, owner: ByteArray) {
+        if (weight < best[p]) { best[p] = weight; owner[p] = side }
+        else if (weight == best[p] && owner[p] != side) owner[p] = TIE
+    }
+
+    /** Per free point: the side whose ink alone surrounds its area, 0 when both or neither touch it, or the side whose enclosure won it. */
     fun areas(): ByteArray {
         val out = ByteArray(lat.size); val seen = BooleanArray(lat.size); val st = IntArray(lat.size)
         for (i in 0 until lat.size) if (own[i] == FREE && !seen[i]) {
@@ -83,6 +129,7 @@ class Sheet private constructor(val lat: Lattice, val own: ByteArray, val value:
             }
             if (m == 1 || m == 2) for (k in 0 until n) out[st[k]] = m.toByte()
         }
+        for (i in 0 until lat.size) if (won[i] != FREE && own[i] == FREE) out[i] = won[i]
         return out
     }
 

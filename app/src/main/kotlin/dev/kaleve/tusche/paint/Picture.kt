@@ -37,6 +37,23 @@ class Picture(val game: Game, val frame: Frame, val pal: Palette) {
 
     fun brush(round: Int, d: Drawn): Brush = Brush(d.points.map(frame::at), frame.unit, seed(round, d.side), d.stopped)
 
+    /**
+     * Ink captured by an enclosure belongs to the captor, so a stroke is painted in the colour its points have now. A
+     * picture is made per state of the game, which makes that the colour from the round of capture on. Only a stroke
+     * that is cut by a ring of the other side changes colour midway; each part then reaches one point into the next.
+     */
+    private fun stroke(c: Canvas, round: Int, d: Drawn) {
+        val own = game.sheet.own; var from = 0
+        for (k in 1..d.points.size) if (k == d.points.size || own[d.points[k]] != own[d.points[from]]) {
+            val last = k == d.points.size
+            val part = d.points.copyOfRange(from, if (last) k else k + 1)
+            val col = pal.ink(own[d.points[from]])
+            if (part.size > 1) Brush(part.map(frame::at), frame.unit, seed(round, d.side) + from, d.stopped && last).draw(c, col)
+            else if (from > 0) Marks.drop(c, frame.x(part[0]), frame.y(part[0]), frame.unit, col, game.seed + part[0])
+            from = k
+        }
+    }
+
     val ground: Bitmap by lazy {
         Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { b ->
             val c = Canvas(b); val p = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -51,8 +68,8 @@ class Picture(val game: Game, val frame: Frame, val pal: Palette) {
             val c = Canvas(b)
             val start = Sheet.start(game.format, game.seed)
             for (i in 0 until lat.size) if (game.sheet.own[i] == STONE) Marks.stone(c, frame.x(i), frame.y(i), frame.unit, pal, game.seed + i)
-            for (i in 0 until lat.size) if (start.own[i] == INK_A || start.own[i] == INK_B) Marks.drop(c, frame.x(i), frame.y(i), frame.unit, pal.ink(start.own[i]), game.seed + i)
-            game.drawn.forEachIndexed { r, two -> two.forEach { d -> if (d.points.size > 1) brush(r, d).draw(c, pal.ink(d.side)) } }
+            for (i in 0 until lat.size) if (start.own[i] == INK_A || start.own[i] == INK_B) Marks.drop(c, frame.x(i), frame.y(i), frame.unit, pal.ink(game.sheet.own[i]), game.seed + i)
+            game.drawn.forEachIndexed { r, two -> two.forEach { d -> if (d.points.size > 1) stroke(c, r, d) } }
             for (i in 0 until lat.size) if (game.sheet.own[i] == BLOT) Marks.blot(c, frame.x(i), frame.y(i), frame.unit, pal, game.seed + i)
             for (i in 0 until lat.size) if (game.sheet.value[i] > 1) Marks.ring(c, frame.x(i), frame.y(i), frame.unit, pal, game.sheet.own[i] != FREE)
         }
