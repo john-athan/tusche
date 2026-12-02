@@ -95,6 +95,26 @@ class CoreTest {
         s.play(none, none)
         assertEquals(INK_A, s.own[17]); assertEquals(INK_A, s.own[18]); assertEquals(INK_A, s.areas()[24]) }
 
+    private fun taken(s: Sheet) = s.taken.map { it.point to it.side }.toSet()
+
+    @Test fun aCaptureReportsTheFlippedInkAndTheWonPointsForTheCaptor() { val s = wide(); val c = centre(s)
+        val inner = intArrayOf(c - 1, c, c + 1); val around = inner.flatMap { s.lat.near[it].toList() }.toSet() - inner.toSet()
+        fill(s, around, INK_A); s.own[c - 1] = INK_B; s.own[c + 1] = INK_B
+        s.play(none, none)
+        assertEquals(setOf(c - 1 to INK_A, c to INK_A, c + 1 to INK_A), taken(s))
+        s.play(none, none)
+        assertTrue("already won points are not reported again", s.taken.isEmpty()) }
+
+    @Test fun aRoundWithoutCaptureReportsNothing() { val s = blank(); s.own[10] = INK_A; s.own[14] = INK_B
+        s.play(intArrayOf(10, 11, 12), intArrayOf(14, 13, 8))
+        assertTrue(s.taken.isEmpty()) }
+
+    @Test fun replayingAGameGivesTheSameCaptures() { var found = false
+        for (sd in 1..12) { val g = botGame(Level.MASTER, Level.MASTER, Format.SHEET, sd); val k = Game.decode(g.encode())!!
+            assertEquals(g.captured.map(::pairs), k.captured.map(::pairs)); if (g.captured.any { it.isNotEmpty() }) found = true }
+        assertTrue("some game should capture", found) }
+    private fun pairs(l: List<Taken>) = l.map { it.point to it.side }
+
     @Test fun gamesSurviveSaving() { val g = botGame(Level.APPRENTICE, Level.APPRENTICE, Format.CARD, 7)
         val k = Game.decode(g.encode())!!
         assertArrayEquals(g.sheet.own, k.sheet.own); assertEquals(g.score.a, k.score.a); assertEquals(g.rounds.size, k.rounds.size)

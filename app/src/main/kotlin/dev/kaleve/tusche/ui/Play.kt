@@ -191,8 +191,12 @@ fun PlayScreen(store: Store, first: Game, exit: () -> Unit, again: (Game) -> Uni
             } else Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).height(124.dp)) {
                 val can = game.sheet.canDraw(side); val left = STROKE - (plan.size - 1)
                 if (show == null && !cover) {
+                    Column(Modifier.fillMaxWidth().height(50.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                        for ((sd, n) in game.captured.lastOrNull().orEmpty().groupingBy { it.side }.eachCount().toSortedMap())
+                            T(if (n == 1) stringResource(R.string.took_one, sideName(sd)) else stringResource(R.string.took_many, sideName(sd), n), 14.sp, align = TextAlign.Center, color = pal.ink(sd))
                     T(if (waiting) stringResource(R.string.hint_wait) else if (!can) stringResource(R.string.hint_stuck) else if (plan.size < 2) stringResource(R.string.hint_start) else if (left == 0) stringResource(R.string.hint_full) else if (left == 1) stringResource(R.string.hint_one) else stringResource(R.string.hint_more, left),
-                        18.sp, Modifier.fillMaxWidth().height(50.dp), align = TextAlign.Center, color = pal.text)
+                        18.sp, Modifier.fillMaxWidth(), align = TextAlign.Center, color = pal.text)
+                    }
                     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                         if (plan.size > 1) Word(stringResource(R.string.undo), enabled = !waiting) { plan = IntArray(0) } else Spacer(Modifier.width(1.dp))
                         if (plan.size > 1) Slab(stringResource(if (game.mode == Mode.TWO && held == null) R.string.done_first else R.string.done), color = pal.ink(side), enabled = !waiting) { confirm() }

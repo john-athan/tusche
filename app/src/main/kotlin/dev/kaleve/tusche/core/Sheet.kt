@@ -47,12 +47,17 @@ enum class Format(val w: Int, val h: Int, val stones: Int, val jade: Int) {
 /** How one stroke ended up on the paper. [points] starts with the origin, which was already inked. */
 class Drawn(val side: Byte, val points: IntArray, val stopped: Boolean, val blot: Int)
 
+/** A point that changed hands in one round's capture: ink of the other side flipped to [side], or a free point [side] won. */
+class Taken(val point: Int, val side: Byte)
+
 class Score(val a: Int, val b: Int, val open: Int)
 
 class Sheet private constructor(val lat: Lattice, val own: ByteArray, val value: ByteArray, var round: Int) {
     constructor(lat: Lattice, own: ByteArray, value: ByteArray) : this(lat, own, value, 0)
     /** Free points that an enclosure has won, see [settle]. They stay free, so either side may still draw on them. */
     val won = ByteArray(lat.size)
+    /** What the last [settle] took, in point order. Empty almost always, so a bot's copies pay nothing for it. */
+    var taken: List<Taken> = emptyList(); private set
     fun copy() = Sheet(lat, own.copyOf(), value, round).also { won.copyInto(it.won) }
 
     /** Whether [plan] is something a player could have drawn: it starts at the side's own ink and walks from point to point. */
@@ -112,10 +117,15 @@ class Sheet private constructor(val lat: Lattice, val own: ByteArray, val value:
                 }
             }
         }
-        won.fill(FREE)
-        for (i in 0 until n) { val o = owner[i]
-            if (o != INK_A && o != INK_B) continue
-            if (own[i] == FREE) won[i] = o else if (own[i] == INK_A || own[i] == INK_B) own[i] = o }
+        // a free point counts as taken only in the round its winner changes, not each round it stays won
+        var got: ArrayList<Taken>? = null
+        for (i in 0 until n) { val o = owner[i]; val old = won[i]; val mine = o == INK_A || o == INK_B
+            var took = false; won[i] = FREE
+            if (mine) {
+                if (own[i] == FREE) { won[i] = o; took = o != old }
+                else if ((own[i] == INK_A || own[i] == INK_B) && own[i] != o) { own[i] = o; took = true } }
+            if (took) (got ?: ArrayList<Taken>().also { got = it }).add(Taken(i, o)) }
+        taken = got ?: emptyList()
     }
 
     private fun claim(p: Int, weight: Int, side: Byte, best: IntArray, owner: ByteArray) {

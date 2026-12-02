@@ -204,6 +204,16 @@ object Marks {
         repeat(6) { p.alpha = 120 + r.nextInt(100); c.drawCircle(x + unit * (r.nextFloat() * .44f - .25f), y - unit * (.20f + .13f * r.nextFloat()), unit * (.013f + .02f * r.nextFloat()), p) }
     }
 
+    /**
+     * A thin ring in the captor's colour around a point that changed hands. Narrower and smaller than the jade ring, a
+     * fifth of its weight, with a paper halo so it still shows on ink of its own colour.
+     */
+    fun taken(c: Canvas, x: Float, y: Float, unit: Float, pal: Palette, col: Int) {
+        val p = Paint(Paint.ANTI_ALIAS_FLAG); p.style = Paint.Style.STROKE; val r = unit * .27f
+        p.color = pal.paper; p.alpha = 210; p.strokeWidth = unit * .085f; c.drawCircle(x, y, r, p)
+        p.color = col; p.alpha = 255; p.strokeWidth = unit * .035f; c.drawCircle(x, y, r, p)
+    }
+
     /** A bi disc: wide jade ring with a cut rim and a scatter of raised grains. */
     fun ring(c: Canvas, x: Float, y: Float, unit: Float, pal: Palette, taken: Boolean) {
         val p = Paint(Paint.ANTI_ALIAS_FLAG); p.style = Paint.Style.STROKE

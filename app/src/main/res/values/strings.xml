@@ -31,6 +31,8 @@
     <string name="setup_replaces">Deine angefangene Partie geht dabei verloren.</string>
     <string name="begin">Partie starten</string>
 
+    <string name="took_one">%1$s übernimmt 1 Punkt.</string>
+    <string name="took_many">%1$s übernimmt %2$d Punkte.</string>
     <string name="open">%1$d offen</string>
     <string name="hint_start">Zieh einen Strich von deiner Tusche aus.</string>
     <string name="hint_more">Noch bis zu %1$d Punkte möglich</string>

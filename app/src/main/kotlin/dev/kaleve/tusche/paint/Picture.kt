@@ -72,6 +72,8 @@ class Picture(val game: Game, val frame: Frame, val pal: Palette) {
             game.drawn.forEachIndexed { r, two -> two.forEach { d -> if (d.points.size > 1) stroke(c, r, d) } }
             for (i in 0 until lat.size) if (game.sheet.own[i] == BLOT) Marks.blot(c, frame.x(i), frame.y(i), frame.unit, pal, game.seed + i)
             for (i in 0 until lat.size) if (game.sheet.value[i] > 1) Marks.ring(c, frame.x(i), frame.y(i), frame.unit, pal, game.sheet.own[i] != FREE)
+            // only the latest round's captures: the next picture is built without them
+            game.captured.lastOrNull()?.forEach { Marks.taken(c, frame.x(it.point), frame.y(it.point), frame.unit, pal, pal.ink(it.side)) }
         }
     }
 

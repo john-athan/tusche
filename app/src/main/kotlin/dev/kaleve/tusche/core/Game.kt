@@ -9,8 +9,11 @@ enum class Mode { BOT, TWO }
 class Game(val format: Format, val mode: Mode, val level: Level, val seed: Long, val began: Long, val rounds: List<Pair<IntArray, IntArray>> = emptyList()) {
     val sheet: Sheet = Sheet.start(format, seed)
     // a saved line is not trusted: a stroke that starts nowhere or jumps would paint ink from nothing
-    val drawn: List<List<Drawn>> = rounds.map { (a, b) ->
-        require(sheet.legal(a, INK_A) && sheet.legal(b, INK_B)); sheet.play(a, b) }
+    private val played = rounds.map { (a, b) ->
+        require(sheet.legal(a, INK_A) && sheet.legal(b, INK_B)); sheet.play(a, b) to sheet.taken }
+    val drawn: List<List<Drawn>> = played.map { it.first }
+    /** Per round, what its enclosures took. The picture marks the last one and the status line names it. */
+    val captured: List<List<Taken>> = played.map { it.second }
     val score: Score = sheet.score()
 
     val over: Boolean get() = score.open == 0
