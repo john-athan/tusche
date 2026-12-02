@@ -55,6 +55,13 @@ class Sheet private constructor(val lat: Lattice, val own: ByteArray, val value:
     val won = ByteArray(lat.size)
     fun copy() = Sheet(lat, own.copyOf(), value, round).also { won.copyInto(it.won) }
 
+    /** Whether [plan] is something a player could have drawn: it starts at the side's own ink and walks from point to point. */
+    fun legal(plan: IntArray, side: Byte): Boolean {
+        if (plan.size < 2) return true
+        if (plan.size > STROKE + 1 || plan.any { it !in 0 until lat.size } || own[plan[0]] != side) return false
+        return (1 until plan.size).all { lat.near[plan[it - 1]].contains(plan[it]) }
+    }
+
     /** Plays both plans at once. A plan is the origin followed by up to [STROKE] points. */
     fun play(a: IntArray, b: IntArray): List<Drawn> {
         round++

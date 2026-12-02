@@ -100,6 +100,12 @@ class CoreTest {
         assertArrayEquals(g.sheet.own, k.sheet.own); assertEquals(g.score.a, k.score.a); assertEquals(g.rounds.size, k.rounds.size)
         assertNull(Game.decode("nonsense")) }
 
+    @Test fun savedGamesThatCannotBePlayedAreRefused() { val ok = "1|CARD|TWO|APPRENTICE|7|0|"
+        assertNotNull(Game.decode(ok))
+        for (bad in listOf("", ok.dropLast(1), ok + "x", "2|CARD|TWO|APPRENTICE|7|0|", "1|HUGE|TWO|APPRENTICE|7|0|", "1|CARD|TWO|APPRENTICE|x|0|",
+            "1|CARD|TWO|APPRENTICE|7|0|1,2:3", "1|CARD|TWO|APPRENTICE|7|0|999,1,2:3", "1|CARD|TWO|APPRENTICE|7|0|a,b:c"))
+            assertNull(bad, Game.decode(bad)) }
+
     @Test fun everyGameEnds() { for (f in Format.entries) for (sd in 1..6) { val g = botGame(Level.JOURNEYMAN, Level.APPRENTICE, f, sd)
         assertTrue(g.over) } }
 

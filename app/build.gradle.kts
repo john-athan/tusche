@@ -11,7 +11,7 @@ val releaseKeys = File(System.getProperty("user.home"), ".config/tusche-android/
 
 android {
     namespace  = "dev.kaleve.tusche"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         applicationId = "dev.kaleve.tusche"
@@ -45,7 +45,7 @@ android {
 }
 
 dependencies {
-    val bom = platform("androidx.compose:compose-bom:2026.09.00")
+    val bom = platform("androidx.compose:compose-bom:2026.12.00")
     implementation(bom)
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")

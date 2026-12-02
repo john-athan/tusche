@@ -110,8 +110,10 @@ private fun saveImage(ctx: Context, g: Game, pal: Palette) {
         put(MediaStore.Images.Media.DISPLAY_NAME, "Tusche_${g.began}.png"); put(MediaStore.Images.Media.MIME_TYPE, "image/png")
         put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Tusche")
     }
-    val uri = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v)!!
-    ctx.contentResolver.openOutputStream(uri)!!.use { check(bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)) }
+    val uri = checkNotNull(ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v))
+    // a failed write would leave an empty picture in the gallery of the phone
+    try { checkNotNull(ctx.contentResolver.openOutputStream(uri)).use { check(bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)) } }
+    catch (e: Exception) { ctx.contentResolver.delete(uri, null, null); throw e }
 }
 
 /** What is being shown while two strokes are painted. [t] counts in steps, [fade] brings in the new washes. */
