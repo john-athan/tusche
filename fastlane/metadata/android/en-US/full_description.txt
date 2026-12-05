@@ -1,0 +1,27 @@
+Tusche is a game for two on one sheet of paper. Both players plan a brush stroke in secret. Then both strokes are painted at the same time, and whoever closes off more of the paper wins.
+
+It is easy to learn and hard to master. You play against a computer opponent in four strengths, or two of you share one phone and take turns planning behind a cover screen.
+
+<b>How it plays</b>
+
+• The paper is a triangular lattice of points, with stones and jade rings scattered over it
+• A stroke starts at your own ink and runs across up to four free points
+• Both strokes are painted step by step at once, a stroke that reaches ink stops in front of it
+• If two strokes reach the same point in the same step they leave a blot that belongs to nobody
+• What you enclose completely is yours, enemy ink inside it included, unless the other side closed it first
+• A point inside a jade ring counts four, every other point counts one
+
+<b>What is in it</b>
+
+• Three paper sizes: Postcard, Sheet and Scroll
+• Four opponents, from Apprentice who paints at random to Grand Master who searches for the best reply. The strong ones never see your plan, they weigh every pair of plans against each other
+• Two players on one phone
+• A gallery of every finished game, saved as a picture on request
+• Day and night looks, with gold ink on indigo at night
+• English and German, and a short illustrated rules page
+
+<b>What it does not do</b>
+
+No permissions at all, not even the network. No ads, no accounts, no trackers. Games and the gallery stay on your phone.
+
+Free software, GPL-3.0-or-later. The typeface is Alegreya, under the SIL Open Font License.

@@ -1,8 +1,19 @@
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="96" alt="Tusche icon">
+</p>
+
 # Tusche
 
-A game for two on one sheet of paper. Both plan a brush stroke in secret, both strokes are painted at once, and whoever closes off more of the paper wins.
+**A brush game for two: plan a stroke in secret, watch both strokes get painted at once, and win by closing off more of the paper.**
 
-Android 13 and later, in German. No permissions, no network, no accounts.
+[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/dev.kaleve.tusche)
+
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="280" alt="A game in progress">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width="280" alt="Choosing paper size and opponent">
+</p>
+
+Android 13 and later, in English and German. No permissions, no network, no accounts, no ads.
 
 ## Rules
 
@@ -18,8 +29,9 @@ Android 13 and later, in German. No permissions, no network, no accounts.
 - `core/` is plain Kotlin: the rules, the bot and saved games, tested without a device.
 - The bot never sees your plan. Its two strong levels lay their plans against yours, play every pair out and solve the table by regret matching; the strongest keeps adding the best answer of each side (double oracle).
 - `paint/` draws everything: paper, brush, wash, stones. A game is stored as its seed and its plans, and the same game always gives the same picture.
-- `./tools/validate.sh` runs every check. A release build is signed with the key in `~/.config/tusche-android/`.
+- `./tools/validate.sh` runs every check (unit tests and lint). The release build is byte-reproducible by design: no dependency metadata in the APK, pinned JDK and Gradle.
+- Strings live in `values/` (English) and `values-de/` (German).
 
 ## Licence
 
-GPL-3.0-or-later. The typeface is Alegreya, under the SIL Open Font License 1.1 (`app/src/main/res/raw/ofl_alegreya.txt`).
+GPL-3.0-or-later, see `LICENSE`. The typeface is Alegreya, under the SIL Open Font License 1.1. Everything that is not this project's own is listed in `THIRD_PARTY.md`, and the app shows the notices under Settings, Licences.

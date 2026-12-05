@@ -1,0 +1,42 @@
+# ────────────────────────────────────────────────────────────────────────────
+# F-Droid metadata for Tusche (DRAFT, not yet submitted)
+#
+# This file belongs in the fdroiddata repository, not in this app repo. The
+# copy here is a read-only snapshot kept for reference; editing it changes
+# nothing. Before submitting: tag v1.0 through `oss release`, replace the
+# commit placeholder below with the tagged commit, and check versionCode
+# (oss release bumps it, so the tagged build carries versionCode 2).
+#
+# After the merge request is accepted, refresh this snapshot from
+#   https://gitlab.com/fdroid/fdroiddata/-/raw/master/metadata/dev.kaleve.tusche.yml
+# ────────────────────────────────────────────────────────────────────────────
+
+Categories:
+  - Games
+License: GPL-3.0-or-later
+AuthorName: Jonathan Kaleve
+AuthorWebSite: https://kaleve.dev
+SourceCode: https://github.com/john-athan/tusche
+IssueTracker: https://github.com/john-athan/tusche/issues
+Changelog: https://github.com/john-athan/tusche/releases
+
+AutoName: Tusche
+
+RepoType: git
+Repo: https://github.com/john-athan/tusche
+Binaries: https://github.com/john-athan/tusche/releases/download/v%v/tusche-%v.apk
+
+Builds:
+  - versionName: '1.0'
+    versionCode: 2
+    commit: REPLACE_WITH_TAGGED_COMMIT_SHA
+    subdir: app
+    gradle:
+      - yes
+
+AllowedAPKSigningKeys: ef706899500a208ea7667a24f03964fc522ee6a5bfaddd77716c3d5c87527c46
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.0'
+CurrentVersionCode: 2

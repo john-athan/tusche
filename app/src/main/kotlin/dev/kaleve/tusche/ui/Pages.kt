@@ -38,6 +38,10 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -52,7 +56,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
-import java.util.Locale
+import androidx.compose.ui.platform.LocalLocale
 
 val levelName = intArrayOf(R.string.level_1, R.string.level_2, R.string.level_3, R.string.level_4)
 private val levelNote = intArrayOf(R.string.level_1_note, R.string.level_2_note, R.string.level_3_note, R.string.level_4_note)
@@ -201,12 +205,12 @@ fun GalleryScreen(store: Store, back: () -> Unit) {
 
 @Composable
 fun caption(g: Game): String {
-    val d = DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.GERMANY).format(Date(g.began))
+    val d = DateFormat.getDateInstance(DateFormat.MEDIUM, LocalLocale.current.platformLocale).format(Date(g.began))
     return d + ", " + if (g.mode == Mode.BOT) stringResource(R.string.gallery_bot, stringResource(levelName[g.level.ordinal])) else stringResource(R.string.gallery_two)
 }
 
 @Composable
-fun SettingsScreen(store: Store, look: Int, setLook: (Int) -> Unit, back: () -> Unit) = Page(stringResource(R.string.title_settings), back) {
+fun SettingsScreen(store: Store, look: Int, setLook: (Int) -> Unit, licenses: () -> Unit, back: () -> Unit) = Page(stringResource(R.string.title_settings), back) {
     val pal = LocalPal.current
     var touch by remember { mutableStateOf(store.touch) }
     Head(stringResource(R.string.settings_look))
@@ -221,5 +225,13 @@ fun SettingsScreen(store: Store, look: Int, setLook: (Int) -> Unit, back: () -> 
         T(stringResource(levelName[l.ordinal]), 19.sp, Modifier.padding(top = 8.dp), weight = 500)
         T(if (r.sum() == 0) stringResource(R.string.record_none) else stringResource(R.string.record_line, r[0], r[1], r[2]), 16.sp, color = pal.faint) }
     Spacer(Modifier.height(26.dp))
-    T(stringResource(R.string.settings_font), 14.sp, color = pal.faint)
+    Word(stringResource(R.string.settings_licenses), color = pal.faint, onClick = licenses)
+}
+
+/** The Apache and OFL notices have to travel with the app, and an app without network cannot link to them. */
+@Composable
+fun LicensesScreen(back: () -> Unit) = Page(stringResource(R.string.licenses_title), back) {
+    val res = LocalResources.current; val pal = LocalPal.current
+    val text = remember { listOf(R.raw.licenses, R.raw.ofl_alegreya).joinToString("\n\n") { id -> res.openRawResource(id).bufferedReader().use { it.readText() } } }
+    BasicText(text, Modifier.fillMaxWidth(), TextStyle(fontFamily = FontFamily.Monospace, fontSize = 10.sp, lineHeight = 15.sp, color = androidx.compose.ui.graphics.Color(pal.faint)))
 }

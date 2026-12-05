@@ -40,7 +40,7 @@ private fun App(store: Store, look: Int, setLook: (Int) -> Unit) {
     var next by remember { mutableStateOf<Game?>(null) }       // waits behind the rules the first time
     fun start(g: Game) { store.current = g; game = g; at = "play" }
     fun fresh(f: Format, m: Mode, l: Level) = Game(f, m, l, System.nanoTime() xor System.currentTimeMillis(), System.currentTimeMillis())
-    BackHandler(at != "title" && at != "play") { at = if (at == "rules" && game != null) "play" else "title" }
+    BackHandler(at != "title" && at != "play") { at = if (at == "rules" && game != null) "play" else if (at == "licenses") "settings" else "title" }
     when (at) {
         "title" -> TitleScreen(remember { store.current != null }) { to -> if (to == "continue") store.current?.let { game = it; at = "play" } else { game = null; at = to } }
         "bot", "two" -> { val m = if (at == "bot") Mode.BOT else Mode.TWO
@@ -50,7 +50,8 @@ private fun App(store: Store, look: Int, setLook: (Int) -> Unit) {
             } }
         "rules" -> RulesScreen({ val n = next; next = null; if (n != null) start(n) else at = if (game != null) "play" else "title" }, if (next != null) stringResource(R.string.begin) else null)
         "gallery" -> GalleryScreen(store) { at = "title" }
-        "settings" -> SettingsScreen(store, look, setLook) { at = "title" }
+        "settings" -> SettingsScreen(store, look, setLook, { at = "licenses" }) { at = "title" }
+        "licenses" -> LicensesScreen { at = "settings" }
         "play" -> game?.let { g -> key(g.seed) { PlayScreen(store, g, { game = null; at = "title" }, { o -> start(fresh(o.format, o.mode, o.level)) }, { game = it; at = "rules" }) } }
     }
 }

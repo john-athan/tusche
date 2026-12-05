@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tusche</string>
+    <string name="side_a_day">Schwarz</string>
+    <string name="side_a_night">Gold</string>
+    <string name="side_b">Zinnober</string>
+
+    <string name="title_continue">Weiterspielen</string>
+    <string name="title_bot">Gegen den Computer</string>
+    <string name="title_two">Zu zweit</string>
+    <string name="title_gallery">Sammlung</string>
+    <string name="title_rules">Spielregeln</string>
+    <string name="title_settings">Einstellungen</string>
+
+    <string name="back">Zurück</string>
+    <string name="setup_format">Papierformat</string>
+    <string name="format_card">Postkarte</string>
+    <string name="format_sheet">Blatt</string>
+    <string name="format_scroll">Rolle</string>
+    <string name="format_rounds">etwa %1$d Runden</string>
+    <string name="setup_level">Spielstärke</string>
+    <string name="level_1">Lehrling</string>
+    <string name="level_2">Geselle</string>
+    <string name="level_3">Meister</string>
+    <string name="level_4">Altmeister</string>
+    <string name="level_1_note">malt einfach drauflos</string>
+    <string name="level_2_note">sichert sich freie Flächen</string>
+    <string name="level_3_note">rechnet mit deinen Zügen</string>
+    <string name="level_4_note">sucht gezielt nach Gegenzügen</string>
+    <string name="setup_two_note">Ihr plant nacheinander und verdeckt. Anschließend werden beide Striche gleichzeitig gemalt.</string>
+    <string name="setup_replaces">Deine angefangene Partie geht dabei verloren.</string>
+    <string name="begin">Partie starten</string>
+
+    <string name="took_one">%1$s übernimmt 1 Punkt.</string>
+    <string name="took_many">%1$s übernimmt %2$d Punkte.</string>
+    <string name="open">%1$d offen</string>
+    <string name="hint_start">Zieh einen Strich von deiner Tusche aus.</string>
+    <string name="hint_more">Noch bis zu %1$d Punkte möglich</string>
+    <string name="hint_one">Noch ein Punkt möglich</string>
+    <string name="hint_full">Der Strich ist vollständig.</string>
+    <string name="hint_stuck">Du erreichst keinen freien Punkt mehr.</string>
+    <string name="hint_wait">Der Computer überlegt …</string>
+    <string name="undo">Verwerfen</string>
+    <string name="done">Malen</string>
+    <string name="done_first">Plan festlegen</string>
+    <string name="pass">Aussetzen</string>
+    <string name="pass_title">Diese Runde aussetzen?</string>
+    <string name="pass_text">Wenn beide aussetzen, endet die Partie.</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="menu">Menü</string>
+    <string name="menu_resign">Aufgeben</string>
+    <string name="menu_title">Zum Hauptmenü</string>
+    <string name="menu_resume">Weiterspielen</string>
+    <string name="resign_title">Partie aufgeben?</string>
+    <string name="resign_text">Das Bild wird dann nicht in die Sammlung aufgenommen.</string>
+
+    <string name="cover_title">%1$s plant</string>
+    <string name="cover_pass">Gebt das Handy weiter. Der erste Plan bleibt verdeckt.</string>
+    <string name="cover_next">%1$s schaut so lange weg.</string>
+    <string name="cover_ready">Strich planen</string>
+
+    <string name="over_win">%1$s gewinnt</string>
+    <string name="over_draw">Unentschieden</string>
+    <string name="again">Noch eine Partie</string>
+    <string name="save_image">Bild speichern</string>
+    <string name="saved">Das Bild wurde in der Galerie im Ordner „Tusche“ gespeichert.</string>
+    <string name="save_failed">Das Bild konnte nicht gespeichert werden.</string>
+
+    <string name="gallery_empty">Nach jeder beendeten Partie erscheint hier das fertige Bild.</string>
+    <string name="gallery_bot">Computer (%1$s)</string>
+    <string name="gallery_two">zu zweit</string>
+    <string name="delete">Löschen</string>
+    <string name="delete_title">Bild löschen?</string>
+
+    <string name="settings_look">Darstellung</string>
+    <string name="look_system">Wie das System</string>
+    <string name="look_day">Tag</string>
+    <string name="look_night">Nacht</string>
+    <string name="settings_touch">Vibration</string>
+    <string name="on">Ein</string>
+    <string name="off">Aus</string>
+    <string name="settings_record">Bilanz gegen den Computer</string>
+    <string name="record_line">%1$d gewonnen, %2$d verloren, %3$d unentschieden</string>
+    <string name="record_none">noch nicht gespielt</string>
+    <string name="settings_licenses">Lizenzen</string>
+    <string name="licenses_title">Lizenzen</string>
+    <string name="chosen_desc">%1$s, ausgewählt</string>
+
+    <string name="rules_1">Plane einen Strich über bis zu vier Punkte. Er muss an deiner eigenen Tusche beginnen. Beide Seiten planen verdeckt.</string>
+    <string name="rules_2">Beide Striche werden gleichzeitig gemalt, Punkt für Punkt. Trifft ein Strich auf Tusche, endet er davor.</string>
+    <string name="rules_3">Erreichen beide Striche im selben Schritt denselben Punkt, entsteht dort ein Klecks. Der Punkt gehört niemandem, und beide Striche enden.</string>
+    <string name="rules_4">Eine Fläche gehört dir, wenn außer deiner Tusche nur Papierrand, Steine oder Kleckse an sie grenzen.</string>
+    <string name="rules_capture">Was du ganz umschließt, gehört dir, auch die fremde Tusche darin. Nur was der andere selbst schon umschlossen hat, bleibt seins. Eine Fläche, die bis an den Papierrand reicht, zählt dafür nicht.</string>
+    <string name="rules_5">Jeder Punkt, der von deiner Tusche bedeckt ist oder in einer deiner Flächen liegt, zählt einfach, mit Jadering vierfach.</string>
+    <string name="rules_6">Die Partie endet, sobald alle Flächen vergeben sind. Wer mehr Punkte hat, gewinnt.</string>
+    <string name="rules_h1">Planung</string>
+    <string name="rules_h2">Ausführung</string>
+    <string name="rules_h3">Kleckse</string>
+    <string name="rules_h4">Flächen</string>
+    <string name="rules_h_capture">Umschließen</string>
+    <string name="rules_h5">Wertung</string>
+    <string name="board">Spielfeld, Stand %1$d zu %2$d</string>
+</resources>

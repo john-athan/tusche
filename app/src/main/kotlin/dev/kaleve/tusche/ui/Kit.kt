@@ -104,7 +104,8 @@ fun Head(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun Choice(text: String, note: String?, chosen: Boolean, marks: Int = 0, onClick: () -> Unit) {
     val pal = LocalPal.current; val src = remember { MutableInteractionSource() }
-    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(src, null, role = Role.RadioButton, onClick = onClick).semantics { if (chosen) contentDescription = "$text, ausgewählt" }, verticalAlignment = Alignment.CenterVertically) {
+    val spoken = stringResource(R.string.chosen_desc, text)
+    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(src, null, role = Role.RadioButton, onClick = onClick).semantics { if (chosen) contentDescription = spoken }, verticalAlignment = Alignment.CenterVertically) {
         Canvas(Modifier.size(40.dp, 30.dp)) {
             val n = maxOf(1, marks); val u = 13.dp.toPx()
             for (k in 0 until n) {

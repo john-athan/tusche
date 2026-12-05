@@ -1,0 +1,27 @@
+Tusche ist ein Spiel für zwei auf einem Blatt Papier. Beide planen verdeckt einen Pinselstrich. Dann werden beide Striche gleichzeitig gemalt, und wer mehr vom Papier umschließt, gewinnt.
+
+Leicht zu lernen, schwer zu meistern. Du spielst gegen den Computer in vier Stärken, oder ihr spielt zu zweit an einem Handy und plant abwechselnd hinter einem Sichtschutz.
+
+<b>So wird gespielt</b>
+
+• Das Papier ist ein Dreiecksgitter aus Punkten, auf dem Steine und Jaderinge liegen
+• Ein Strich beginnt an deiner eigenen Tusche und läuft über bis zu vier freie Punkte
+• Beide Striche werden Schritt für Schritt gleichzeitig gemalt, ein Strich, der auf Tusche trifft, endet davor
+• Erreichen zwei Striche im selben Schritt denselben Punkt, bleibt dort ein Klecks, der niemandem gehört
+• Was du ganz umschließt, gehört dir, auch die fremde Tusche darin, es sei denn, der andere war zuerst
+• Ein Punkt im Jadering zählt vier, jeder andere einen
+
+<b>Was drinsteckt</b>
+
+• Drei Papierformate: Postkarte, Blatt und Rolle
+• Vier Gegner, vom Lehrling, der einfach drauflosmalt, bis zum Altmeister, der gezielt nach Gegenzügen sucht. Die starken sehen deinen Plan nie, sie wägen jedes Paar von Plänen gegeneinander ab
+• Zu zweit an einem Handy
+• Eine Sammlung aller fertigen Partien, auf Wunsch als Bild gespeichert
+• Tag- und Nachtansicht, nachts mit goldener Tusche auf Indigo
+• Deutsch und Englisch, dazu eine kurze Regelseite mit Bildern
+
+<b>Was es nicht tut</b>
+
+Keine Berechtigungen, nicht einmal das Netzwerk. Keine Werbung, keine Konten, keine Tracker. Partien und Sammlung bleiben auf deinem Handy.
+
+Freie Software, GPL-3.0-or-later. Die Schrift ist Alegreya unter der SIL Open Font License.
