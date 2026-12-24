@@ -6,7 +6,7 @@
 
 **A brush game for two: plan a stroke in secret, watch both strokes get painted at once, and win by closing off more of the paper.**
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/dev.kaleve.tusche)
+Not on F-Droid yet. Build it yourself with `./gradlew assembleDebug`.
 
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="280" alt="A game in progress">

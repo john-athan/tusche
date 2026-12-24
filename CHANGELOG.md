@@ -6,6 +6,10 @@ that F-Droid shows live in `fastlane/metadata/android/en-US/changelogs/`.
 
 ## [Unreleased]
 
+### Fixed
+
+- Going back from the question whether to delete a picture now closes only the question. Before, it came back on the next picture opened.
+
 ## [1.0]
 
 First release. A two-player brush game with a computer opponent in four strengths, two players on one phone, three paper sizes and a gallery of finished pictures. English and German, no permissions, no network.

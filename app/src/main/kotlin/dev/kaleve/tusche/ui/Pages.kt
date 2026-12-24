@@ -168,7 +168,7 @@ fun GalleryScreen(store: Store, back: () -> Unit) {
     val one = open
     if (one != null) {
         val g = remember(one) { Game.decode(one)!! }
-        androidx.activity.compose.BackHandler { open = null }
+        androidx.activity.compose.BackHandler { if (ask) ask = false else open = null }
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().felt().safeDrawingPadding().padding(horizontal = 20.dp)) {
                 Word(stringResource(R.string.back), Modifier.padding(start = 8.dp), color = pal.faint) { open = null }

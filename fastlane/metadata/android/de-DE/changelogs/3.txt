@@ -1,0 +1,1 @@
+Wer die Frage zum Löschen mit Zurück schließt, bekommt sie beim nächsten Bild nicht noch einmal.
