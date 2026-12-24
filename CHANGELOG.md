@@ -6,6 +6,8 @@ that F-Droid shows live in `fastlane/metadata/android/en-US/changelogs/`.
 
 ## [Unreleased]
 
+## [1.1] - 2026-12-24
+
 ### Fixed
 
 - Going back from the question whether to delete a picture now closes only the question. Before, it came back on the next picture opened.
